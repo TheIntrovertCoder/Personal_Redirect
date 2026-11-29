@@ -1,24 +1,35 @@
 {
-    "name": "simpleRedirect",
-    "description": "Redirect requests to open source alternatives.",
-    "version": "1.0",
+    "name": "Personal_Redirect",
+    "description": "Redirect requests to open source / self-hosted alternatives.",
+    "version": "2.0",
     "manifest_version": 3,
-    "permissions": ["declarativeNetRequest"],
+    "permissions": [
+        "declarativeNetRequest"
+    ],
     "host_permissions": [
         "*://youtu.be/*",
         "*://*.youtube.com/*",
         "*://*.youtube-nocookie.com/*",
         "*://*.reddit.com/*",
-        "*://v.redd.it/*",
-        "*://i.redd.it/*",
-        "*://*.google.com/*"
+        "*://*.redd.it/*",
+        "*://*.instagram.com/*",
+        "*://fonts.google.com/*",
+        "*://fonts.googleapis.com/css*",
+        "*://fonts.gstatic.com/*",
+        "*://fonts.bunny.net/*",
+        "<all_urls>"
     ],
     "declarative_net_request": {
         "rule_resources": [
             {
-                "id": "ruleset_1",
+                "id": "redirect_selfhost",
                 "enabled": true,
-                "path": "rules.json"
+                "path": "selfhost.json"
+            },
+            {
+                "id": "google",
+                "enabled": true,
+                "path": "google.json"
             }
         ]
     }
