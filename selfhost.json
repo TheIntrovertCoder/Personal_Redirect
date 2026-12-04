@@ -12,7 +12,7 @@
             }
         },
         "condition": {
-            "urlFilter": "www.youtube.com",
+            "regexFilter": "^https?://(www\\.|m\\.)?youtube\\.com/",
             "resourceTypes": [
                 "main_frame",
                 "sub_frame"
@@ -32,7 +32,7 @@
             }
         },
         "condition": {
-            "urlFilter": "www.youtube-nocookie.com",
+            "regexFilter": "^https?://(www\\.)?youtube-nocookie\\.com/",
             "resourceTypes": [
                 "main_frame",
                 "sub_frame"
@@ -41,22 +41,15 @@
     },
     {
         "id": 3,
-        "priority": 1,
+        "priority": 2,
         "action": {
             "type": "redirect",
             "redirect": {
-                "transform": {
-                    "scheme": "https",
-                    "host": "redlib--unneeded1142.replit.app"
-                }
+                "regexSubstitution": "https://watch.chitty/watch?v=\\1&\\2"
             }
         },
         "condition": {
-            "requestDomains": [
-                "reddit.com",
-                "v.redd.it",
-                "i.redd.it"
-            ],
+            "regexFilter": "^https?://youtu\\.be/([^?#/]+)\\?(.*)$",
             "resourceTypes": [
                 "main_frame",
                 "sub_frame"
@@ -69,6 +62,46 @@
         "action": {
             "type": "redirect",
             "redirect": {
+                "regexSubstitution": "https://watch.chitty/watch?v=\\1"
+            }
+        },
+        "condition": {
+            "regexFilter": "^https?://youtu\\.be/([^?#/]+)\\/?(?:#.*)?$",
+            "resourceTypes": [
+                "main_frame",
+                "sub_frame"
+            ]
+        }
+    },
+    {
+        "id": 5,
+        "priority": 1,
+        "action": {
+            "type": "redirect",
+            "redirect": {
+                "transform": {
+                    "scheme": "https",
+                    "host": "redlib.chitty"
+                }
+            }
+        },
+        "condition": {
+            "requestDomains": [
+                "reddit.com",
+                "redd.it"
+            ],
+            "resourceTypes": [
+                "main_frame",
+                "sub_frame"
+            ]
+        }
+    },
+    {
+        "id": 6,
+        "priority": 1,
+        "action": {
+            "type": "redirect",
+            "redirect": {
                 "transform": {
                     "scheme": "https",
                     "host": "kittygram.chitty"
@@ -76,7 +109,10 @@
             }
         },
         "condition": {
-            "urlFilter": "www.instagram.com",
+            "requestDomains": [
+                "instagram.com",
+                "instagr.am"
+            ],
             "resourceTypes": [
                 "main_frame",
                 "sub_frame"

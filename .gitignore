@@ -1,1 +1,16 @@
-_metadata
+# Chrome-generated when loading unpacked / packaging
+_metadata/
+*.zip
+*.crx
+*.xpi
+
+# Build output (if a build is ever added)
+dist/
+build/
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

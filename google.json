@@ -3,22 +3,13 @@
         "id": 1,
         "priority": 1,
         "action": {
-            "type": "redirect",
-            "redirect": {
-                "transform": {
-                    "scheme": "https",
-                    "host": "fonts.bunny.net"
-                }
-            }
+            "type": "block"
         },
         "condition": {
-            "regexFilter": "^https?://(fonts\\.google\\.com/|fonts\\.googleapis\\.com/css|fonts\\.gstatic\\.com/)",
-            "resourceTypes": [
-                "main_frame",
-                "sub_frame",
-                "stylesheet",
-                "font",
-                "xmlhttprequest"
+            "requestDomains": [
+                "fonts.googleapis.com",
+                "fonts.gstatic.com",
+                "fonts.google.com"
             ]
         }
     }

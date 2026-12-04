@@ -7,17 +7,17 @@
         "declarativeNetRequest"
     ],
     "host_permissions": [
-        "*://youtu.be/*",
         "*://*.youtube.com/*",
+        "*://youtu.be/*",
         "*://*.youtube-nocookie.com/*",
         "*://*.reddit.com/*",
         "*://*.redd.it/*",
+        "*://redd.it/*",
         "*://*.instagram.com/*",
-        "*://fonts.google.com/*",
-        "*://fonts.googleapis.com/css*",
+        "*://instagr.am/*",
+        "*://fonts.googleapis.com/*",
         "*://fonts.gstatic.com/*",
-        "*://fonts.bunny.net/*",
-        "<all_urls>"
+        "*://fonts.google.com/*"
     ],
     "declarative_net_request": {
         "rule_resources": [
